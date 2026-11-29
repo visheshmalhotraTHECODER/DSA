@@ -1,22 +1,15 @@
 class Solution {
 public:
-    int maxProfit(vector<int>& nums) {
-        int n = nums.size();
-
-        int left = 0;
-
+    int maxProfit(vector<int>& prices) {
+        int n = prices.size();
         int maxProfit = 0;
-        
-        for(int right = 1; right<n; right++){
+        int minPrice = prices[0];
 
-            int profit = nums[right]-nums[left];
+        for(int i = 0; i<n; i++){
+            int profit = prices[i] - minPrice;
+            minPrice = min(minPrice, prices[i]);
 
-            maxProfit = max(maxProfit, profit);
-
-            if(nums[right]<nums[left]){
-                left= right;
-            }
-
+            maxProfit = max(maxProfit,profit);
         }
         return maxProfit;
         
