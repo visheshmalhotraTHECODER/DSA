@@ -6,10 +6,14 @@ public:
         unordered_set<int>jhola;
 
         for(int i = 0; i<n; i++){
-            if(jhola.find(nums[i])!= jhola.end()){
+
+            if(jhola.find(nums[i]) != jhola.end()){
                 return true;
             }
-            jhola.insert(nums[i]);
+
+            else{
+                jhola.insert(nums[i]);
+            }
         }
         return false;
     }
