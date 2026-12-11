@@ -1,22 +1,21 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-
-        vector<int> freq(26);
-
-        for (char ch : s) {
-            freq[ch - 'a']++;
+        if(s.length() != t.length()){
+            return false;
         }
-        for (char ch : t) {
-            freq[ch - 'a']--;
-        }
-        for (int x : freq) {
+        int count[26] = {0};
 
-            if (x != 0) {
+        for(int i = 0; i<s.length(); i++){
+            count[s[i] - 'a']++;
+            count[t[i] - 'a']--;
+        }
+        for(int i = 0; i<26; i++){
+            if(count[i] != 0){
                 return false;
             }
-            
         }
         return true;
+        
     }
-};    
+};
